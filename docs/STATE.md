@@ -8,7 +8,8 @@
 
 | Фаза | Статус |
 |------|--------|
-| 0. Скелет репо, конфиг, пути | сделан скелет; манифест md5 и checker ещё нет |
+| 0. Скелет репо, конфиг, пути, манифест md5, checker | сделан: манифест 171 файл, `check_state.py` (core/full), `docs/VERIFY.md` |
+| Обвязка dgVoodoo2 (borderless, 4K/1440p/1080p) | в работе |
 | 1. Форматы `.res`/`MMP`/`.tsr` | не начата |
 | 2. Замеры UI по разрешениям | не начата |
 | 3. RE движка и выбор внедрения | не начата |
@@ -21,13 +22,16 @@
 - **[замер]** Корень: `D:/Games/Etherlords` (GOG, id `1207659112`), русская
   локализация (тексты UTF-16 в `Resources/text.res`), версия 1.07.
 - **[замер]** 195 файлов, 1 475 115 827 байт (без `_win11_fix_backup_*`
-  и `__support/`).
-- **[замер]** Уже установлена обвязка «Win11 fix»: dgVoodoo2 2.87.1
-  (`DDraw.dll`, `D3DImm.dll`, `dgVoodoo.conf`), IndirectSound (`dsound.dll`
-  633 344 байта, `dsound.ini`), launcher `2_START_GAME.cmd`
-  (`start "" /affinity 1 Etherlords.exe`), бэкап `_win11_fix_backup_20261128_085311`.
-- **[план]** Наш патч обвязку не ломает: IndirectSound и single-core остаются,
-  `dgVoodoo.conf` заменяется нашим каноном (borderless, AR).
+  и `__support/`) — замер до восстановления из архива.
+- **[замер]** После восстановления из `original.7z` (28.11) установка снова
+  чистая: 168 файлов, из них 3 ролика (`Resources/Movies/fishtank.bik`,
+  `intro.bik`, `nival.bik`) удалены пользователем. Обвязки нет:
+  `DDraw.dll`, `D3DImm.dll`, `dsound.dll`, `dgVoodoo.conf` в установке
+  отсутствуют.
+- **[план]** IndirectSound и single-core launcher **не используем**: на Windows 10
+  игра работает без них.
+- **[план]** dgVoodoo2 ставим сами, версия 2.87.6 (последняя на 28.11.2026);
+  канон — native resolution, borderless, без смены режима монитора при Alt-Tab.
 - **[замер]** Текущий `settings.ini`: `VideoResolution=3840x2160`, `FullScreen=0`,
   `UseSWCursors=1`, `Locale=!Japan`.
 - **[замер]** Монитор: 3840×2160, системный масштаб 175 % (логически 2194×1234).
@@ -51,8 +55,9 @@
   `ScalingMode=stretched_4_3`, `FullscreenAttributes=fake`, `FPSLimit=60`,
   `Resolution=unforced`, `ImageScaleFactor=1`. Схема — рендер 1024×768 и
   растяжение на весь экран.
-- **[замер]** В текущей установке конфиг другой: `FullScreenMode=false`,
+- **[замер]** В установке на момент разведки конфиг был другой: `FullScreenMode=false`,
   `ScalingMode=stretched_4_3`, `FullScreen=0`, `VideoResolution=3840x2160`.
+  После восстановления из архива конфига в игре нет вовсе.
 - **[план]** Фикс не используем. dgVoodoo2 берём как транспорт и обновляем до
   последней версии; наш канон — native resolution, borderless, AR сохраняется,
   IndirectSound и single-core launcher остаются.

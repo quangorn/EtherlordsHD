@@ -1,6 +1,6 @@
 # Etherlords HD patch
 
-Неофициальная HD-модификация игры **Этерлорды/Демиурги** (Etherlords, Nival
+Неофициальная HD-модификация игры **Демиурги** (Etherlords, Nival
 Interactive, 2001, GOG-переиздание 1.07):
 
 - интерфейс, шрифты и курсоры в HD, независимо от системного масштабирования Windows;
@@ -32,11 +32,14 @@ Interactive, 2001, GOG-переиздание 1.07):
 
 1. Установлена игра Etherlords (GOG 1.07).
 2. Скопируйте `config.example.toml` → `config.toml`, заполните пути.
-3. Проверка конфига:
+3. Проверить состояние:
 
 ```
-python3 -c "import paths; paths.validate_required(); print('ok')"
+python3 tools/check_state.py --quick   # строгая быстрая проверка кода
+python3 tools/check_state.py           # все файлы + лишние
 ```
+
+Манифест собирается из вашего архива: `python3 tools/base/make_manifest.py`.
 
 ## План по фазам
 

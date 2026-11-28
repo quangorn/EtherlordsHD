@@ -15,6 +15,7 @@ go through the installer in tools/install/.
 
 import os
 import re
+import subprocess
 from pathlib import Path
 from tomllib import load as _toml_load
 
@@ -121,6 +122,36 @@ def win_path(p):
     if m:
         return m.group(1).upper() + ":/" + m.group(2)
     return s
+
+
+def cygwin_path(p):
+    """Path in Cygwin mount form (`/cygdrive/c/x`) for cygwin p7zip; a non-drive
+    path is returned normalized. Windows 7-Zip does not read this form."""
+    s = norm(p)
+    m = re.match(r"^([A-Za-z]):/(.*)$", s)
+    if m:
+        return "/cygdrive/" + m.group(1).lower() + "/" + m.group(2)
+    return s
+
+
+def run7z(prefix, archive, suffix=()):
+    """Run `7z` with the archive path in both forms: Windows 7-Zip reads `C:/x`,
+    cygwin p7zip reads `/cygdrive/c/x` and fails on `C:/x`. Returns the first
+    successful process; if both forms fail, the last process. `prefix` holds the
+    switches, `suffix` the entry names."""
+    proc = None
+    for form in (norm(archive), cygwin_path(archive)):
+        proc = subprocess.run(["7z"] + list(prefix) + [form] + list(suffix),
+                              capture_output=True)
+        if proc.returncode == 0:
+            return proc
+    return proc
+
+
+def archive_stamp(archive):
+    """(normalized archive path, size, mtime) — the cache stamp."""
+    st = os.stat(archive)
+    return (norm(archive), int(st.st_size), int(st.st_mtime))
 
 
 def _writable(d):

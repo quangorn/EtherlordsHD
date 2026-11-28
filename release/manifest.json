@@ -1,0 +1,694 @@
+{
+ "files": {
+  "2DintMMX.dll": {
+   "md5": "501aa7a4b57887915f6e34e7ef753c8b",
+   "size": 94208
+  },
+  "3DfpFPU.dll": {
+   "md5": "b95b006b534a6146c95540e90c06a162",
+   "size": 147456
+  },
+  "AutoRun.exe": {
+   "md5": "c60898af7ada7c4466c90cb80e6580ff",
+   "size": 954368
+  },
+  "Campaigns/Evil.cpg": {
+   "md5": "0d44a8be31626de43e5cb642513e4e0c",
+   "size": 1156
+  },
+  "Campaigns/Good.cpg": {
+   "md5": "5c96423dbf2d9b4872aae2bbac518366",
+   "size": 1168
+  },
+  "CombatCamera.ini": {
+   "md5": "716ee4525759cf7be417d7efae80b049",
+   "size": 1531
+  },
+  "Duel/heroes.def": {
+   "md5": "023724ec4b1cf170712e613b25d1d2f6",
+   "size": 198
+  },
+  "Etherlords.exe": {
+   "md5": "d71ec8f497fe7b9b679cead3fd516968",
+   "size": 4313088
+  },
+  "GameuxInstallHelper.dll": {
+   "md5": "4d3ac88054df63fc810427bdaa96c458",
+   "size": 96264
+  },
+  "HallOfFame.hl": {
+   "md5": "3a167c423a21c37e643408fb07beb5e2",
+   "size": 37
+  },
+  "Launch Etherlords.lnk": {
+   "md5": "70d89dd70248a76d936ec0449be0257b",
+   "size": 840
+  },
+  "MP3DEC.ASI": {
+   "md5": "f72a408bafb526c7b693e0e4949ed979",
+   "size": 126976
+  },
+  "Manual.pdf": {
+   "md5": "b259cc6472221b6b44afb1bb6dc3880a",
+   "size": 1683284
+  },
+  "Maps/mission10.map": {
+   "md5": "fc1610c72f68143a4b0bafa995d6b7fb",
+   "size": 8538
+  },
+  "Maps/mission11.map": {
+   "md5": "d75163134c8a646647a9a7419459c68b",
+   "size": 39443
+  },
+  "Maps/mission12.map": {
+   "md5": "8b91202e381dc77d16a96ee6e9f7b57e",
+   "size": 97922
+  },
+  "Maps/mission13.map": {
+   "md5": "03e33ca725625bdf261ee03c5d34343a",
+   "size": 159026
+  },
+  "Maps/mission14.map": {
+   "md5": "2b4fc4c532c1cce03838fbbd2c717799",
+   "size": 100515
+  },
+  "Maps/mission15.map": {
+   "md5": "3c109ac0a6005d5606ce7bb5765ab1e2",
+   "size": 203032
+  },
+  "Maps/mission161.map": {
+   "md5": "6e4ec43a7a67f842726a700aa9011570",
+   "size": 235034
+  },
+  "Maps/mission162.map": {
+   "md5": "6ef56e91afe63366e301316222a3d75c",
+   "size": 235034
+  },
+  "Maps/mission171.map": {
+   "md5": "a113b8981841a6e50b401048d75a182a",
+   "size": 13543
+  },
+  "Maps/mission172.map": {
+   "md5": "63dfa71380660f1b871624d19abcb098",
+   "size": 13666
+  },
+  "Maps/mission20.map": {
+   "md5": "2d6d973589ff7b7ddf18c9cfacec85d2",
+   "size": 8116
+  },
+  "Maps/mission21.map": {
+   "md5": "f41aa339e361a19e428fefbfd0a9a8d6",
+   "size": 41155
+  },
+  "Maps/mission22.map": {
+   "md5": "7a4b45f09a86ac4d32b772f702a743c8",
+   "size": 98528
+  },
+  "Maps/mission23.map": {
+   "md5": "d8e5c7b3290ef2b8c038950ea004fcb4",
+   "size": 156731
+  },
+  "Maps/mission24.map": {
+   "md5": "b2678a6a8c7c251706725079a89f7187",
+   "size": 106299
+  },
+  "Maps/mission25.map": {
+   "md5": "88144fcb84420f98b2d0986dc7679777",
+   "size": 203037
+  },
+  "Maps/mission261.map": {
+   "md5": "ff25e684aca6d35baf0402a9ea2c86bf",
+   "size": 235034
+  },
+  "Maps/mission262.map": {
+   "md5": "44b0872f2dfda5987a95e308d5c354bd",
+   "size": 235034
+  },
+  "Maps/mission271.map": {
+   "md5": "c65a92706d8aaccab7c9a5a95ba482f6",
+   "size": 13626
+  },
+  "Maps/mission272.map": {
+   "md5": "fdc76f4683b2bcefb4655308f9f51bfe",
+   "size": 13643
+  },
+  "Maps/mmission01.map": {
+   "md5": "8f9bc03421f74c2739627e2644d3e490",
+   "size": 235204
+  },
+  "Maps/mmission02.map": {
+   "md5": "9159f2fe892f736d4de54fb82eff2d9a",
+   "size": 34467
+  },
+  "Maps/mmission03.map": {
+   "md5": "678a8fa00f78b6d20e8d70e26d0a2714",
+   "size": 154719
+  },
+  "Maps/mmission04.map": {
+   "md5": "498d77d3a112df8164e9d0debb760560",
+   "size": 249512
+  },
+  "Maps/mmission05.map": {
+   "md5": "011279e85810c01d24118a6fb5312368",
+   "size": 277940
+  },
+  "Maps/mmission06.map": {
+   "md5": "39d39c75021eb7c5c46b9257eadabd4a",
+   "size": 385974
+  },
+  "Maps/mmission07.map": {
+   "md5": "4d1298e920df193285b7d7b84a8e133c",
+   "size": 105038
+  },
+  "Maps/mmission08.map": {
+   "md5": "b550d2ec7bb6c207320a6d0f4c530b67",
+   "size": 106925
+  },
+  "Maps/mmission09.map": {
+   "md5": "ffe737665705b08ab4f83c464a37dc6d",
+   "size": 134743
+  },
+  "Maps/mmission10.map": {
+   "md5": "4da173ae197f4470775e4d13b81cc550",
+   "size": 47486
+  },
+  "Maps/pmission01.map": {
+   "md5": "58b369a375cfa17f55dea62b64a4aa47",
+   "size": 45409
+  },
+  "Maps/pmission02.map": {
+   "md5": "cd030ed6e6e4ee625d152f43ea0fe07e",
+   "size": 158290
+  },
+  "Maps/pmission03.map": {
+   "md5": "1022c2f07df10c5b235ec747b64905b4",
+   "size": 343692
+  },
+  "Maps/pmission04.map": {
+   "md5": "f38fc42c33e578f4d52fb975ce7357fc",
+   "size": 99269
+  },
+  "Maps/pmission05.map": {
+   "md5": "2e24d6ebde0d5297e7fa23192f2c263d",
+   "size": 146873
+  },
+  "Maps/pmission06.map": {
+   "md5": "32a48b6b1360045b5f74ff30665f6f6c",
+   "size": 99139
+  },
+  "Maps/pmission07.map": {
+   "md5": "4a52c3982d0e0439c19f72be44dc90d0",
+   "size": 98435
+  },
+  "ReadMe 1.07.txt": {
+   "md5": "34ed77bfdc58263a1f48228ae90a03f1",
+   "size": 18390
+  },
+  "ReadMe.txt": {
+   "md5": "cdee3683a13c68b4939ffb981be9e21b",
+   "size": 12182
+  },
+  "Resources/Effects.xml": {
+   "md5": "8eae0045bc8f90982716d503eba966a8",
+   "size": 54566
+  },
+  "Resources/MEPicture.res": {
+   "md5": "43084935971277d0851a5a1beca09667",
+   "size": 103560
+  },
+  "Resources/Minimap/MT_E0_NAME.bmp": {
+   "md5": "f0f5787e5cfc143b144a7848bf92fb7a",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E1_NAME.bmp": {
+   "md5": "8301b18d2cf8ea65ab44d726017d0650",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E2_NAME.bmp": {
+   "md5": "86a746181d2cd56443319d024ea37331",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E3_NAME.bmp": {
+   "md5": "e33328123e05d3fe315abf5c5ab14dc5",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E4_NAME.bmp": {
+   "md5": "12e40319ef7f7256a3a44e0fe508be02",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E5_NAME.bmp": {
+   "md5": "de225f68e64e9237364017c6b2af39d5",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E61_NAME.bmp": {
+   "md5": "f609512c0a02c6314c62a32034781f15",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E62_NAME.bmp": {
+   "md5": "8807758955f246051edff9f4abcf9155",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E71_NAME.bmp": {
+   "md5": "d05ff43eb18b93b92b849e5e137b4c9f",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_E72_NAME.bmp": {
+   "md5": "31203c4f7b03d43f32fe298300884038",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G0_NAME.bmp": {
+   "md5": "a518e0228db65ed68ab041003fbc0e69",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G1_NAME.bmp": {
+   "md5": "997921d5039c89e9827523904aa1f8f0",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G2_NAME.bmp": {
+   "md5": "d18e6b540d6b5394ab5ea7032beedb00",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G3_NAME.bmp": {
+   "md5": "739b893de1cd8a4d23a85aa2ab2ab6e4",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G4_NAME.bmp": {
+   "md5": "43fb77c94cee50b0291c70e6003f6947",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G5_NAME.bmp": {
+   "md5": "d0267534177bfaf40c7fe65b1cb6429e",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G61_NAME.bmp": {
+   "md5": "fb1c68c1f8880b0549ce8ca86109cb83",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G62_NAME.bmp": {
+   "md5": "925caeceea87c82b6602cfe7f12893ea",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G71_NAME.bmp": {
+   "md5": "238416399514b0009afa16ae323b4f95",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_G72_NAME.bmp": {
+   "md5": "3745817ac226b48519e26fd8a29894c2",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M01_NAME.bmp": {
+   "md5": "34f25742bbc334ae014ab8930ebac10c",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M02_NAME.bmp": {
+   "md5": "964a2ff2fcf1ac609e02e44eeee0e6bd",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M03_NAME.bmp": {
+   "md5": "a3c654b91e81fecb77374caa8b7af9a1",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M04_NAME.bmp": {
+   "md5": "8bb9583e24515844358eb989a6e9e899",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M05_NAME.bmp": {
+   "md5": "6aad0af62c33a524432860497ac0d1d0",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M06_NAME.bmp": {
+   "md5": "0bffbbdabfc7beda0048334be5a01a2a",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M07_NAME.bmp": {
+   "md5": "bdfca1b3b6d5bd405ff40a0d0205cd71",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M08_NAME.bmp": {
+   "md5": "8d287aa81effd537af8cecf82361f014",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M09_NAME.bmp": {
+   "md5": "f92591d4e7be8276ec23d8afb0fc5594",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_M10_NAME.bmp": {
+   "md5": "09a32e692d1c03a8e87ae8a864054c13",
+   "size": 76854
+  },
+  "Resources/Minimap/MT_P01_NAME.bmp": {
+   "md5": "b00ce0fce3fd51a7edd3288107666509",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P02_NAME.bmp": {
+   "md5": "13332259d9b7cf4719882d8b838172cb",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P03_NAME.bmp": {
+   "md5": "1b103ca1789c4d4a79f172f93c1f054e",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P04_NAME.bmp": {
+   "md5": "6186a5885cabf6907771416289d5116d",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P05_NAME.bmp": {
+   "md5": "79cdae9d7b1021bd28a4593c2269f9f8",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P06_NAME.bmp": {
+   "md5": "93497a2f101728d71ed284cb3af94e2e",
+   "size": 102466
+  },
+  "Resources/Minimap/MT_P07_NAME.bmp": {
+   "md5": "e5d261210a0bc5bc35a2c1243e376d87",
+   "size": 102466
+  },
+  "Resources/Movies/Blue01.bik": {
+   "md5": "bd17363de8bca40d3b22c4674951bc4a",
+   "size": 1020648
+  },
+  "Resources/Movies/Blue02.bik": {
+   "md5": "320d98985b3a61216d3620e6a6bab94a",
+   "size": 1980988
+  },
+  "Resources/Movies/Blue03.bik": {
+   "md5": "626dcc6980b7fac468dcbdfb47d1abba",
+   "size": 2000708
+  },
+  "Resources/Movies/Blue04.bik": {
+   "md5": "0596cd7d886dbc8abb898e4142c484b5",
+   "size": 960372
+  },
+  "Resources/Movies/Dark01.bik": {
+   "md5": "05391e34ecc65e4f41648f69a2209043",
+   "size": 1000524
+  },
+  "Resources/Movies/Dark02.bik": {
+   "md5": "2ac75af80849e314ab13ad0895eddeec",
+   "size": 1000920
+  },
+  "Resources/Movies/Dark03.bik": {
+   "md5": "d95fb75637171427c4975a83f2b84599",
+   "size": 980680
+  },
+  "Resources/Movies/Dark04.bik": {
+   "md5": "4f7ee98e91dd343f3011d98184bf11ce",
+   "size": 1040568
+  },
+  "Resources/Movies/Green01.bik": {
+   "md5": "93c41de94b9e6b8a7be2ab511d8093b4",
+   "size": 1000088
+  },
+  "Resources/Movies/Green02.bik": {
+   "md5": "887cc550079bc589791240f956d48b46",
+   "size": 1000616
+  },
+  "Resources/Movies/Green03.bik": {
+   "md5": "3db1665c8e8b72ab85e7046f010db44f",
+   "size": 1000528
+  },
+  "Resources/Movies/Green04.bik": {
+   "md5": "670cd19d947532ceca81a0026c962d7a",
+   "size": 2000480
+  },
+  "Resources/Movies/Green05.bik": {
+   "md5": "0f7d821d8c43f4717dacb306ef6d0589",
+   "size": 2000356
+  },
+  "Resources/Movies/Green06.bik": {
+   "md5": "882e733202ecec15dd8855c847dc8183",
+   "size": 980328
+  },
+  "Resources/Movies/Red01.bik": {
+   "md5": "3bc920560c4e2fa71de71e78856f2f9e",
+   "size": 1000200
+  },
+  "Resources/Movies/Red02.bik": {
+   "md5": "8fe1838ebefd7009edb6abcd390846a8",
+   "size": 1000248
+  },
+  "Resources/Movies/Red03.bik": {
+   "md5": "efbe99cf8298bffb6462df481cfb4857",
+   "size": 980392
+  },
+  "Resources/Movies/Red04.bik": {
+   "md5": "c1c209b6e5b5a526b16dfecd23af3dae",
+   "size": 2020588
+  },
+  "Resources/Movies/Red05.bik": {
+   "md5": "dee5dea3de8b6de38b402871f5e8154e",
+   "size": 2000484
+  },
+  "Resources/Movies/Red06.bik": {
+   "md5": "31e71312809c85728a3cee1e27fc6c1e",
+   "size": 980368
+  },
+  "Resources/Movies/fishtank.bik": {
+   "md5": "ea094496e2053cbdd0f7f0478116c5ea",
+   "size": 1058044
+  },
+  "Resources/Movies/intro.bik": {
+   "md5": "a8a512fdcdd925d9b2638016f1b0c1f0",
+   "size": 35186248
+  },
+  "Resources/Movies/nival.bik": {
+   "md5": "377b108023a4c361b0df85460388e498",
+   "size": 4705760
+  },
+  "Resources/Movies/outtro1.bik": {
+   "md5": "b692ca5bc037172113f00cd91a40c336",
+   "size": 25413400
+  },
+  "Resources/Movies/outtro2.bik": {
+   "md5": "442c8d315505f1cb3c6d1fb2bfe7f0a7",
+   "size": 25428492
+  },
+  "Resources/Movies/outtro3.bik": {
+   "md5": "447945f417449ef54f652fd25b8dace5",
+   "size": 25406936
+  },
+  "Resources/Movies/outtro4.bik": {
+   "md5": "0af08546655c3f026d886601f060ade7",
+   "size": 25410408
+  },
+  "Resources/Music/Credits.mp3": {
+   "md5": "e5cec816b42c36b99ae5340cf4a10a91",
+   "size": 1356629
+  },
+  "Resources/Music/ad_Black01.mp3": {
+   "md5": "4b1da2851357578cb9800fb3aaca3c5a",
+   "size": 1706075
+  },
+  "Resources/Music/ad_Blue01.mp3": {
+   "md5": "43f5123989bd1871a811492e5c67571e",
+   "size": 1697735
+  },
+  "Resources/Music/ad_Green01.mp3": {
+   "md5": "8dd783631042459d8b2ffd53a7890edb",
+   "size": 2045930
+  },
+  "Resources/Music/ad_Red01.mp3": {
+   "md5": "243cf597b10323ac4bbe0897af1179ff",
+   "size": 2153933
+  },
+  "Resources/Music/co_Astral.mp3": {
+   "md5": "3851d01990228aebae0dfeca5c66af4b",
+   "size": 2139338
+  },
+  "Resources/Music/co_Black01.mp3": {
+   "md5": "46ecf105df63480c4f5bb3215f080d82",
+   "size": 1914992
+  },
+  "Resources/Music/co_Black02.mp3": {
+   "md5": "ac3d2d32912229e1deda033e036c9838",
+   "size": 1854527
+  },
+  "Resources/Music/co_Black03.mp3": {
+   "md5": "84bcc25624d87f0f0f94c825540c7192",
+   "size": 2080541
+  },
+  "Resources/Music/co_Blue01.mp3": {
+   "md5": "0a2015fbbbdd2e21e479f937ec40a1d1",
+   "size": 1574303
+  },
+  "Resources/Music/co_Blue02.mp3": {
+   "md5": "5abaac15b1fbd112750b5b561d3eac19",
+   "size": 1574303
+  },
+  "Resources/Music/co_Blue03.mp3": {
+   "md5": "cf8a04463711ca44da383d438f145493",
+   "size": 2839064
+  },
+  "Resources/Music/co_Dungeon.mp3": {
+   "md5": "fae6adf2795ce53a674ea6e1048fdb0f",
+   "size": 1809491
+  },
+  "Resources/Music/co_Fort.mp3": {
+   "md5": "ac05421737c13b7ef8a0ab3b9f1dade3",
+   "size": 2044262
+  },
+  "Resources/Music/co_Green01.mp3": {
+   "md5": "d363c4a34bb06184c31ff9758468c6d9",
+   "size": 1870373
+  },
+  "Resources/Music/co_Green02.mp3": {
+   "md5": "9a6c19e7606d701a9f827f13b31ef2a6",
+   "size": 1828256
+  },
+  "Resources/Music/co_Green03.mp3": {
+   "md5": "cc7d5e213f7ee2a13c75924f5d13a022",
+   "size": 2070116
+  },
+  "Resources/Music/co_Red01.mp3": {
+   "md5": "2567df2f2adead5e1cf0f1b63e9ccd19",
+   "size": 1649780
+  },
+  "Resources/Music/co_Red02.mp3": {
+   "md5": "a2e781121e059e726e3881d9d60dbb05",
+   "size": 1706909
+  },
+  "Resources/Music/co_Red03.mp3": {
+   "md5": "5dfb82c47a785527afd3f924ec4a03b1",
+   "size": 1900397
+  },
+  "Resources/Music/interface.mp3": {
+   "md5": "59b01ec4aff5c4b538613fe8624734bc",
+   "size": 1150214
+  },
+  "Resources/Music/loading.mp3": {
+   "md5": "627ad241f3627612b8de0e64650f9989",
+   "size": 552653
+  },
+  "Resources/animdb.res": {
+   "md5": "110c0eb6b47ebb691e434b8a8ac00bb2",
+   "size": 146397
+  },
+  "Resources/camera.res": {
+   "md5": "326c8669da757f3ce3d1ee78e29b1c30",
+   "size": 89386
+  },
+  "Resources/crfigures.res": {
+   "md5": "a62af8e022bd7cce3b7a7aa7461ed4a3",
+   "size": 239404258
+  },
+  "Resources/figures.res": {
+   "md5": "d1332e7a3e96da612bb6090bfc19db43",
+   "size": 245496366
+  },
+  "Resources/fx.res": {
+   "md5": "760acb7926b295c780aff88cce9174ba",
+   "size": 724485
+  },
+  "Resources/gp1tex.res": {
+   "md5": "e8be7d9df2a1d7f1c1c6c49c4a6e2d6a",
+   "size": 3575598
+  },
+  "Resources/materials.res": {
+   "md5": "f3dcb473b25bb822541025ff8e274308",
+   "size": 870
+  },
+  "Resources/pfx.res": {
+   "md5": "5df6024c02a1ae4b476bd4c2ab2cb886",
+   "size": 238572926
+  },
+  "Resources/regs.res": {
+   "md5": "9c6553ffe81331a9779fda0a3eb497c2",
+   "size": 1865601
+  },
+  "Resources/sfx.res": {
+   "md5": "0e1e8b6392451209517d605a3a4091b4",
+   "size": 161343619
+  },
+  "Resources/streamsn.reg": {
+   "md5": "6669d16aeee39137a4b6fef27d2531cf",
+   "size": 885
+  },
+  "Resources/text.res": {
+   "md5": "5136f7aa82085843375e94a8597b9def",
+   "size": 413648
+  },
+  "Resources/textures.res": {
+   "md5": "56b6391a46ad2e4d53eee51293e3bf12",
+   "size": 337695148
+  },
+  "Resources/tileset.tsr": {
+   "md5": "88ee33e08198ea2aa427ea7d2c219118",
+   "size": 1575952
+  },
+  "Support.ico": {
+   "md5": "650bee8a9ef04c41760502a1c3b89c76",
+   "size": 62895
+  },
+  "ar_text.res": {
+   "md5": "2c201640cf31cd8babf91679b81268f0",
+   "size": 1170
+  },
+  "binkw32.dll": {
+   "md5": "4f3d3c8e19f58d44a0560d317cbf2f6c",
+   "size": 291840
+  },
+  "dsetup.dll": {
+   "md5": "4aca1abd4a9441218ece8ecd5f86161f",
+   "size": 40208
+  },
+  "etherlords.dll": {
+   "md5": "f51764fb8f2abef7088d668c62231256",
+   "size": 5409836
+  },
+  "goggame-1207659112.dll": {
+   "md5": "6739a0cd0cf0d0364d2527517151a035",
+   "size": 308544
+  },
+  "goggame-1207659112.ico": {
+   "md5": "785f83a73e6be2e23d6f5044463a6835",
+   "size": 142911
+  },
+  "goggame-1207659112.info": {
+   "md5": "de259bd7494ef582ddbfbb45793fa075",
+   "size": 721
+  },
+  "goggame-galaxyFileList.ini": {
+   "md5": "40e75341bc11941c4f96a46a2f98d3e0",
+   "size": 5189
+  },
+  "goggame.sdb": {
+   "md5": "7dae8b991a1bb8d84d31fc75aa8ce251",
+   "size": 572
+  },
+  "goglog.ini": {
+   "md5": "02e1ab01bcd1959d04b629feabc41ea8",
+   "size": 137
+  },
+  "mss32.dll": {
+   "md5": "e1e9e646a9efcc2e13f1acfa76d4a15b",
+   "size": 331776
+  },
+  "settings.ini": {
+   "md5": "519fc86e5880a79e1db47377eaf0feac",
+   "size": 1471
+  },
+  "unins000.dat": {
+   "md5": "3849265a314a8850e1df0f5a0243e9a8",
+   "size": 615510
+  },
+  "unins000.exe": {
+   "md5": "9d9ae871eeaae353de93d9987e6b56f4",
+   "size": 1246016
+  },
+  "unins000.msg": {
+   "md5": "b3e7d68e55acc068ec56b6698133c7d5",
+   "size": 23077
+  },
+  "webcache.zip": {
+   "md5": "5367b2e6dfa7c5c551d12ed151f7fd43",
+   "size": 474968
+  }
+ },
+ "files_count": 171,
+ "schema": 1,
+ "source": "archive:D:/For Games/Etherlords/original.7z",
+ "title": "Демиурги (Etherlords)",
+ "total_size": 1463513398,
+ "version": "GOG 1.07"
+}

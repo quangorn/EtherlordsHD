@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "comment": "Правила проверки установки. missing_allowed — файлы, которых может не быть (удалённые пользователем); mutable — файлы, которые пишет сама игра; extra_allowed — файлы, которые добавляет патч/обвязка. Шаблоны — fnmatch (Python), '*' захватывает и '/'.",
+ "missing_allowed": [
+  "Resources/Movies/*.bik"
+ ],
+ "mutable": [
+  "settings.ini",
+  "HallOfFame.hl",
+  "DuelLog.txt",
+  "goglog.ini",
+  "goggame-galaxyFileList.ini",
+  "Save/*",
+  "__support/*"
+ ],
+ "extra_allowed": []
+}

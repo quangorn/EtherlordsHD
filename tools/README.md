@@ -12,7 +12,8 @@
 | `fonts/` | GDI-метрики, масштаб шрифтов, проверка переносов | план (фаза 4) |
 | `measure/` | скриншоты и замеры геометрии UI по разрешениям | план (фаза 2) |
 | `install/` | установщик/деинсталлер с бэкапом, модуль skip-intro | план (фаза 6) |
-| `check_state.py` | единая read-only проверка по `release/manifest.json` | план (фаза 0) |
+| `check_state.py` | единая read-only проверка по `release/manifest.json` | есть (ярусы core/full) |
+| `base/make_manifest.py` | манифест md5+size из архива pristine в `cache/pristine` | есть |
 
 Соглашения: пути — forward-slash строки; артефакты сборки и распаковки — в
 `cache/`; тестовые деревья — в `scratch/`; запись в игру — только `--install`.
