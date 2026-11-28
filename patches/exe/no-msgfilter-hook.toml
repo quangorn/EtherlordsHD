@@ -1,0 +1,36 @@
+# Патч no-msgfilter-hook — снимает MFC-хуки сообщений Демиургов.
+#
+# Игра ставит два хука через SetWindowsHookExA (USER32, IAT-слот 0x75633c):
+#   WH_MSGFILTER (-1), процедура 0x6fde12, установка в 0x6fd94b;
+#   WH_SYSMSGFILTER (5), процедура 0x6ff375, установка в 0x6ff56b.
+# Оба ставятся с hMod=NULL и текущим потоком, то есть только для потока игры.
+# Хук MSGFILTER возвращает ненулевое значение (сообщение проглатывается), когда
+# CWinThread::OnMessageFilter вернул TRUE; системные hotkey-сообщения hard-key
+# (MSGF_SYSWPARAMFLUSHHARDKEY) идут через тот же цепочкой вызываемый хук, поэтому
+# Alt+Tab/Win-клавиша перестают обрабатываться, пока игра — foreground.
+#
+# Патч не трогает код хуков: он нейтрализует сами вызовы SetWindowsHookExA.
+# 6 байт `call [SetWindowsHookExA]` заменяются на `mov eax, 1` + nop, чтобы
+# MFC получил ненулевой (фиктивный) HHOOK и не пошёл по пути «hook failed»,
+# где FUN_006fb0d6 бросает C++ исключение. Хук не ставится, его процедура не
+# вызывается, UnhookWindowsHookEx(1) возвращает FALSE и результат не используется.
+
+id = "no-msgfilter-hook"
+title = "Снять MFC-хуки MSGFILTER/SYSMSGFILTER: возвращает Alt+Tab и Win-клавишу"
+target = "Etherlords.exe"
+
+[[sites]]
+name = "msgfilter-install"
+# push 0; push <hook proc 0x6fde12>; push -1 (WH_MSGFILTER); call [SetWindowsHookExA]
+anchor = "6a006812de6f006aff"
+offset = 9
+orig = "ff153c637500"
+new = "b80100000090"
+
+[[sites]]
+name = "sysmsgfilter-install"
+# push 0; push <hook proc 0x6ff375>; push 5 (WH_SYSMSGFILTER); call [SetWindowsHookExA]
+anchor = "6a006875f36f006a05"
+offset = 9
+orig = "ff153c637500"
+new = "b80100000090"

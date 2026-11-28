@@ -86,6 +86,33 @@
   `TextOutA`, `GetTextExtentPoint32A`, `SetMapMode`, `SetViewportExtEx`,
   `ScaleViewportExtEx`, `CreatePalette`, `SelectPalette`.
 
+## Ввод: Alt+Tab и Win-клавиша
+
+- **[замер]** В каноне (borderless `3840×2160`, `FullScreen=0`) `Alt+Tab`,
+  `Win`, `Alt+Space` не работают: foreground остаётся окном игры, окно
+  переключателя `#32768` не появляется (`cache/game_alttab.ps1`).
+- **[замер]** Окно собственного процесса того же стиля и геометрии
+  (`WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS`, `ex=0`, `3840×2160` в `0,0`,
+  `scratch/fux.c`) hotkey не глушит: Alt+Tab переключает foreground, Win
+  работает. На этой машине (Windows 10, 10.0.19045.6456) borderless-окно
+  само по себе подавления не даёт.
+- **[замер]** Game Bar Presence Writer во время игры не запущен — механизм
+  Game Bar на этой машине отсутствует (`cache/game_alttab2.ps1`).
+- **[замер]** Монитор глобального `WH_KEYBOARD_LL` (`scratch/keymon.c`):
+  события `Tab` пропадают из системной цепочки ввода, пока процесс игры жив
+  (foreground и свёрнутый), и возвращаются после выхода игры; `Alt` проходит.
+  Подавление происходит ниже цепочки хуков (`cache/keydelivery.ps1`).
+- **[замер]** Хуки exe — машинерий MFC: `WH_MSGFILTER` (процедура `0x6fde12`,
+  установка `0x6fd96e`) и `WH_SYSMSGFILTER` (`0x6ff375`, установка
+  `0x6ff59d`), оба с `hMod = 0` и текущим потоком, то есть только для потока
+  игры. DirectInput игра не использует. Патч, снимающий оба вызова
+  (`no-msgfilter-hook`), на копии Alt+Tab не вернул.
+- **[план]** Замер влияния dgVoodoo через конфиг (`CaptureMouse`,
+  `WindowedAttributes`, `AppControlledScreenMode`) с логом keymon; копия
+  без dgVoodoo не запускается, изолировать удалением DLL нельзя.
+  Подробности — `docs/OBSERVATIONS_INPUT.md`, опровергнутые гипотезы —
+  `docs/CONTRADICTIONS.md`.
+
 ## Ассеты
 
 - **[замер]** Контейнер `.res`: `u32 magic = 0x019CE23C`, `u32 count`,
@@ -115,6 +142,11 @@
 
 ## Открытые вопросы
 
+- **[?]** Механизм подавления `Alt+Tab`/`Win`: события `Tab` исчезают ниже
+  `WH_KEYBOARD_LL`, привязаны к процессу игры; статических следов хука в exe
+  нет, DirectInput не используется, borderless-окно не при чём. Кандидаты —
+  fullscreen-состояние процесса в win32k и код упакованного dgVoodoo-DDraw
+  (`docs/OBSERVATIONS_INPUT.md`).
 - **[?]** Внедрение кода: прокси-DLL поверх dgVoodoo, патч таблицы импорта exe
   или комбинация — решается по результатам фазы 3.
 - **[?]** Поддерживает ли `MMP`/движок 32-битные поверхности с альфой

@@ -46,6 +46,37 @@
 
 ---
 
+## no-msgfilter-hook — снятие MFC-хуков сообщений
+
+- **ID**: `no-msgfilter-hook`
+- **Тип**: exe
+- **Файл реестра**: `patches/exe/no-msgfilter-hook.toml`, ставится
+  `tools/exe/patch.py`.
+- **Что меняет**: два вызова `SetWindowsHookExA` (IAT-слот `0x75633c`)
+  заменяются на `mov eax, 1` + nop: `FF 15 3C 63 75 00` → `B8 01 00 00 00 90`.
+  sites по якорям:
+  `6a006812de6f006aff` offset 9 (`WH_MSGFILTER`, установка `0x6fd96e`) и
+  `6a006875f36f006a05` offset 9 (`WH_SYSMSGFILTER`, установка `0x6ff59d`).
+  Фиктивный ненулевой `HHOOK` нужен потому, что путь неудачной установки
+  (`FUN_006fb0d6`) бросает C++-исключение; результат
+  `UnhookWindowsHookEx(1)` нигде не используется.
+- **Установка (только на копию)**:
+  ```
+  python3 tools/exe/patch.py --apply no-msgfilter-hook \
+      --target "D:/Games/Etherlords/Etherlords.exe" --out scratch/ell_test/Etherlords.exe
+  ```
+- **Проверка**: `python3 tools/exe/patch.py --check <file>` (все sites
+  `patched`), затем `powershell -File cache/game_alttab.ps1 25 <dir>` —
+  ожидается `fg_is_game=False` и `overlay` (`#32768`) после Alt+Tab.
+- **Откат**: `python3 tools/exe/patch.py --restore no-msgfilter-hook --target <file>`.
+- **Состояние**: **в работе — замер не дал результата.** На копии патч
+  применён и игра запущена: Alt+Tab не заработал, foreground остался окном
+  игры, `#32768` не появился. MFC-хуки к потере hotkey не относятся
+  (`docs/CONTRADICTIONS.md`, `docs/OBSERVATIONS_INPUT.md`). Замер нужно
+  повторить при канонической геометрии окна (копия даёт `6720×3780`).
+
+---
+
 ## Отменённые
 
 - **indirectsound / single-core launcher** (из стороннего Win11-фикса) — не
