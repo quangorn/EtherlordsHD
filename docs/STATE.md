@@ -1,0 +1,85 @@
+# Состояние проекта
+
+Обновляется каждым коммитом, меняющим состояние. Факты помечены источником:
+**[замер]** — получено чтением файлов игры/системы, **[план]** — решение,
+**[?]** — открытый вопрос.
+
+## Фазы
+
+| Фаза | Статус |
+|------|--------|
+| 0. Скелет репо, конфиг, пути | сделан скелет; манифест md5 и checker ещё нет |
+| 1. Форматы `.res`/`MMP`/`.tsr` | не начата |
+| 2. Замеры UI по разрешениям | не начата |
+| 3. RE движка и выбор внедрения | не начата |
+| 4. Масштабирование UI | не начата |
+| 5. HD-ассеты | не начата |
+| 6. Релиз | не начата |
+
+## Установка игры
+
+- **[замер]** Корень: `D:/Games/Etherlords` (GOG, id `1207659112`), русская
+  локализация (тексты UTF-16 в `Resources/text.res`), версия 1.07.
+- **[замер]** 195 файлов, 1 475 115 827 байт (без `_win11_fix_backup_*`
+  и `__support/`).
+- **[замер]** Уже установлена обвязка «Win11 fix»: dgVoodoo2 2.87.1
+  (`DDraw.dll`, `D3DImm.dll`, `dgVoodoo.conf`), IndirectSound (`dsound.dll`
+  633 344 байта, `dsound.ini`), launcher `2_START_GAME.cmd`
+  (`start "" /affinity 1 Etherlords.exe`), бэкап `_win11_fix_backup_20261128_085311`.
+- **[план]** Наш патч обвязку не ломает: IndirectSound и single-core остаются,
+  `dgVoodoo.conf` заменяется нашим каноном (borderless, AR).
+- **[замер]** Текущий `settings.ini`: `VideoResolution=3840x2160`, `FullScreen=0`,
+  `UseSWCursors=1`, `Locale=!Japan`.
+- **[замер]** Монитор: 3840×2160, системный масштаб 175 % (логически 2194×1234).
+
+## Бинарники
+
+- **[замер]** `Etherlords.exe` — 4 313 088 байт, PE32 (i386), MSVC6/MFC,
+  timestamp 2002-07, секции `.text/.rdata/.data/SGI_STL_ /.rsrc`, символов нет.
+- **[замер]** `etherlords.dll` — 5 409 836 байт, PE32, экспорт 75 байт таблицы
+  (не разобран), `.data` 2.4 МБ — игровая часть.
+- **[замер]** Импорт exe: `WSOCK32, DSOUND, DDRAW, WINMM, mss32, binkw32, KERNEL32,
+  USER32, GDI32, comdlg32, WINSPOOL, ADVAPI32, COMCTL32, ole32, OLEAUT32`.
+  Из DDRAW — только `DirectDrawCreateEx`, `DirectDrawEnumerateExA`;
+  D3D8/D3D9 не используются.
+- **[замер]** DPI-манифеста/`<assembly>` в exe нет.
+- **[замер]** GDI используется для 2D-текста: `CreateFontA`, `ExtTextOutA`,
+  `TextOutA`, `GetTextExtentPoint32A`, `SetMapMode`, `SetViewportExtEx`,
+  `ScaleViewportExtEx`, `CreatePalette`, `SelectPalette`.
+
+## Ассеты
+
+- **[замер]** Контейнер `.res`: `u32 magic = 0x019CE23C`, `u32 count`,
+  `u32 dataSize`, `u32 namesSize`; данные не сжаты; имена — конкатенация без
+  нулевых разделителей в хвосте файла; индекс записей лежит между данными и
+  блоком имён (структура записи требует уточнения на фазе 1).
+- **[замер]** Размеры/число записей: `textures.res` 337 695 148 / 1433,
+  `figures.res` 245 496 366 / 907, `crfigures.res` 239 404 258 / 150,
+  `pfx.res` 238 572 926 / 672, `sfx.res` 161 343 619 / 2776,
+  `gp1tex.res` 3 575 598 / 28, `regs.res` 1 865 601 / 33,
+  `fx.res` 724 485 / 97, `camera.res` 89 386 / 53, `animdb.res` 146 397 / 40,
+  `MEPicture.res` 103 560 / 47, `materials.res` 870 / 8, `text.res` 413 648 / 1.
+- **[замер]** Текстуры — формат `MMP`: заголовок `MMP\0`, ширина/высота,
+  поля в стиле `DDPIXELFORMAT`; первая запись — RGB555
+  (`0x7C00/0x3E0/0x1F`), мип-цепочки.
+- **[замер]** Категории `textures.res`: Interface 603, Creatures 250,
+  TerrainObjects 198, Heroes 156, Effects 79, CombatScenes 68, Cursors 30
+  (+ `Cursors.bak` 27), EffectsObjects 20, RoadsCreeks 2.
+- **[замер]** Карта: `tileset.tsr` (1 575 952 байт, тайлы 128×128),
+  миссии `maps/*.map` (37 файлов).
+- **[замер]** Ролики — отдельные файлы `Resources/Movies/*.bik`: 27 штук,
+  168 559 372 байт (`intro.bik` 35 МБ, `nival.bik` 4.7 МБ,
+  `outtro1..4.bik` по 25 МБ). Загрузка меню из-за intro — кандидат на модуль
+  skip-intro.
+- **[замер]** Звук: 22 mp3 (39.5 МБ) в `Resources/Music`, эффекты в `sfx.res`,
+  `mss32.dll` + `MP3DEC.ASI`.
+
+## Открытые вопросы
+
+- **[?]** Внедрение кода: прокси-DLL поверх dgVoodoo, патч таблицы импорта exe
+  или комбинация — решается по результатам фазы 3.
+- **[?]** Поддерживает ли `MMP`/движок 32-битные поверхности с альфой
+  (нужно для HD-ассетов и качества UI).
+- **[?]** Закон масштабирования UI: что рисуется DDraw-блитами, что GDI/MFC
+  (фаза 2).
+- **[?]** Как движок выбирает разрешение и режим окна при старте (фаза 3).

@@ -1,0 +1,35 @@
+# config.toml — приватный (личные пути), в git не входит
+config.toml
+
+# артефакты Python
+__pycache__/
+*.pyc
+
+# рабочие директории, кэши, бэкапы, локальные артефакты
+build/
+cache/
+scratch/
+backup/
+backup_orig/
+vendor/
+*.log
+*.tmp
+
+# игровые бинары и ассеты никогда не коммитятся
+*.exe
+*.dll
+*.asi
+*.pyd
+*.res
+*.tsr
+*.bik
+*.mp3
+*.map
+*.sav
+*.savc
+*.sdb
+*.dat
+
+# IDE
+**/.idea/
+**/.vscode/
