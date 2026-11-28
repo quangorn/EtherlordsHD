@@ -32,6 +32,31 @@
   `UseSWCursors=1`, `Locale=!Japan`.
 - **[замер]** Монитор: 3840×2160, системный масштаб 175 % (логически 2194×1234).
 
+## Бэкап и сторонний фикс
+
+- **[замер]** `D:/For Games/Etherlords/original.7z` — 721 155 783 байт,
+  171 файл / 12 каталогов, 1 463 513 398 байт распакованных. Чистый GOG-набор:
+  ни `DDraw.dll`, ни `D3DImm.dll`, ни `dsound.dll`, ни `dgVoodoo.conf`
+  в архиве нет; `settings.ini` — 1471 байт.
+- **[замер]** Сторонний `Etherlords_Win11_Fix_v4_friendly_flat.zip` (9.8 МБ,
+  автор zik_sc): `files/` = `DDraw.dll`, `D3DImm.dll`, `dgVoodoo.conf`,
+  `dsound.dll`, `dsound.ini` (dgVoodoo 2.87.1, IndirectSound 0.20);
+  `docs/` — исходные архивы этих сборок и лицензия IndirectSound;
+  установщик PowerShell с бэкапом `_win11_fix_backup_YYYYMMDD_HHMMSS`,
+  безопасный режим без голосов, деинсталлер.
+- **[замер]** Установщик фикса правит `settings.ini`: `VideoResolution=1024x768`,
+  `FullScreen=1`, `VideoColorDepthInBits=32`, `AudioStreaming=0`,
+  `PlayAmbientSounds=0`, `TextureQuality=0`, `UseSWCursors=1` и т. п.
+- **[замер]** Их `dgVoodoo.conf`: `OutputAPI=d3d11_fl10_0`, `FullScreenMode=true`,
+  `ScalingMode=stretched_4_3`, `FullscreenAttributes=fake`, `FPSLimit=60`,
+  `Resolution=unforced`, `ImageScaleFactor=1`. Схема — рендер 1024×768 и
+  растяжение на весь экран.
+- **[замер]** В текущей установке конфиг другой: `FullScreenMode=false`,
+  `ScalingMode=stretched_4_3`, `FullScreen=0`, `VideoResolution=3840x2160`.
+- **[план]** Фикс не используем. dgVoodoo2 берём как транспорт и обновляем до
+  последней версии; наш канон — native resolution, borderless, AR сохраняется,
+  IndirectSound и single-core launcher остаются.
+
 ## Бинарники
 
 - **[замер]** `Etherlords.exe` — 4 313 088 байт, PE32 (i386), MSVC6/MFC,
