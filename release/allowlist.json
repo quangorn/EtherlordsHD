@@ -13,5 +13,9 @@
   "Save/*",
   "__support/*"
  ],
- "extra_allowed": []
+ "extra_allowed": [
+  "DDraw.dll",
+  "D3DImm.dll",
+  "dgVoodoo.conf"
+ ]
 }

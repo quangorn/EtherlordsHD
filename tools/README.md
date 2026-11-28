@@ -11,7 +11,7 @@
 | `hook/` | исходники HD-DLL (C++): перехват DDraw/GDI, скейлер, сборка, smoke-тест | план (фаза 3–4) |
 | `fonts/` | GDI-метрики, масштаб шрифтов, проверка переносов | план (фаза 4) |
 | `measure/` | скриншоты и замеры геометрии UI по разрешениям | план (фаза 2) |
-| `install/` | установщик/деинсталлер с бэкапом, модуль skip-intro | план (фаза 6) |
+| `install/` | установщик/деинсталлер с бэкапом, модуль skip-intro | `dgvoodoo.py` есть; установщик релиза — план |
 | `check_state.py` | единая read-only проверка по `release/manifest.json` | есть (ярусы core/full) |
 | `base/make_manifest.py` | манифест md5+size из архива pristine в `cache/pristine` | есть |
 

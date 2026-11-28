@@ -41,6 +41,15 @@ python3 tools/check_state.py           # все файлы + лишние
 
 Манифест собирается из вашего архива: `python3 tools/base/make_manifest.py`.
 
+4. Обвязка dgVoodoo2 (borderless, без смены режима монитора):
+
+```
+python3 tools/install/dgvoodoo.py --install --res 3840x2160 --fullscreen 0
+```
+
+`--res` — разрешение рабочего стола: в оконном режиме только оно даёт
+полноэкранную картинку 1:1 (см. `docs/OBSERVATIONS_ENGINE.md`).
+
 ## План по фазам
 
 | Фаза | Содержание | Гейт |
