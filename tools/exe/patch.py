@@ -11,7 +11,7 @@ scratch/cache); writing into the game is only through tools/install/.
 
 Canonical use from the repo root:
 
-    python3 tools/exe/patch.py --check "D:/Games/Etherlords/Etherlords.exe"
+    python3 tools/exe/patch.py --check "<install>/Etherlords.exe"
     python3 tools/exe/patch.py --apply no-msgfilter-hook \
         --target <exe> --out scratch/ell_test/Etherlords.exe
     python3 tools/exe/patch.py --restore no-msgfilter-hook --target <file>

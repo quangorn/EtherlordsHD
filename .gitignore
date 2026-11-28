@@ -30,6 +30,10 @@ vendor/
 *.sdb
 *.dat
 
+# база совместимости GOG (572 байта, системный конфиг, не игровой файл) —
+# эталон для tools/install/compat_ignorealttab.py --restore
+!patches/compat/*.sdb
+
 # IDE
 **/.idea/
 **/.vscode/

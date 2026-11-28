@@ -19,7 +19,7 @@
 
 ## Установка игры
 
-- **[замер]** Корень: `D:/Games/Etherlords` (GOG, id `1207659112`), русская
+- **[замер]** Корень: `game.install_dir` (GOG, id `1207659112`), русская
   локализация (тексты UTF-16 в `Resources/text.res`), версия 1.07.
 - **[замер]** 195 файлов, 1 475 115 827 байт (без `_win11_fix_backup_*`
   и `__support/`) — замер до восстановления из архива.
@@ -88,9 +88,16 @@
 
 ## Ввод: Alt+Tab и Win-клавиша
 
-- **[замер]** В каноне (borderless `3840×2160`, `FullScreen=0`) `Alt+Tab`,
-  `Win`, `Alt+Space` не работают: foreground остаётся окном игры, окно
-  переключателя `#32768` не появляется (`cache/game_alttab.ps1`).
+- **[решено 28.11.2026]** Причина — GOG-овская база совместимости
+  `GOG.com Etherlords` (шим `IgnoreAltTab`): `AcGenral.DLL` в процессе игры
+  ставит глобальный `WH_KEYBOARD_LL`-хук, который съедает `Alt+Tab`, `Win`,
+  `Ctrl+Esc`, `Alt+Esc`. Снятие базы возвращает hotkey, канон borderless не
+  меняется. Инструмент — `tools/install/compat_ignorealttab.py`
+  (`--status` / `--uninstall` / `--restore`), эталон базы —
+  `patches/compat/GOG-Etherlords-IgnoreAltTab.sdb`.
+- **[замер]** До снятия: `Alt+Tab`, `Win`, `Alt+Space` не работали
+  (`Ctrl+Esc`, `Alt+Esc` — тоже), `Alt+F4` работал; foreground оставался
+  окном игры, окно переключателя не появлялось (`cache/game_alttab.ps1`).
 - **[замер]** Окно собственного процесса того же стиля и геометрии
   (`WS_POPUP|WS_VISIBLE|WS_CLIPSIBLINGS`, `ex=0`, `3840×2160` в `0,0`,
   `scratch/fux.c`) hotkey не глушит: Alt+Tab переключает foreground, Win
@@ -100,16 +107,30 @@
   Game Bar на этой машине отсутствует (`cache/game_alttab2.ps1`).
 - **[замер]** Монитор глобального `WH_KEYBOARD_LL` (`scratch/keymon.c`):
   события `Tab` пропадают из системной цепочки ввода, пока процесс игры жив
-  (foreground и свёрнутый), и возвращаются после выхода игры; `Alt` проходит.
-  Подавление происходит ниже цепочки хуков (`cache/keydelivery.ps1`).
+  (foreground и свёрнутый), и возвращаются после выхода игры; `Alt` проходит
+  (`cache/keydelivery.ps1`).
+- **[замер]** Механизм хука шима: прокси-DDraw логирует
+  `SetWindowsHookEx(idHook=13, hMod=AcGenral.DLL, tid=0)` из процесса игры
+  (`cache/evidence/alttab_acgenral_hook.log`). Приостановка всех потоков игры
+  (`SuspendThread`) сразу возвращала `Alt+Tab`, после `ResumeThread` — снова
+  нет.
+- **[замер]** После снятия базы на канонической установке (`game.install_dir`):
+  `Alt+Tab`
+  уводит фокус и возвращает, игра отвечает, `Win` открывает «Пуск»,
+  `Ctrl+Esc`/`Alt+Esc` работают, режим монитора не меняется, окно
+  `3840×2160` borderless (`tools/measure/alttab_ok.ps1`).
+- **[?]** Новая установка GOG или её обновление снова поставит базу: держать
+  `--status` в регрессе (`docs/VERIFY.md`).
 - **[замер]** Хуки exe — машинерий MFC: `WH_MSGFILTER` (процедура `0x6fde12`,
   установка `0x6fd96e`) и `WH_SYSMSGFILTER` (`0x6ff375`, установка
   `0x6ff59d`), оба с `hMod = 0` и текущим потоком, то есть только для потока
   игры. DirectInput игра не использует. Патч, снимающий оба вызова
   (`no-msgfilter-hook`), на копии Alt+Tab не вернул.
-- **[план]** Замер влияния dgVoodoo через конфиг (`CaptureMouse`,
-  `WindowedAttributes`, `AppControlledScreenMode`) с логом keymon; копия
-  без dgVoodoo не запускается, изолировать удалением DLL нельзя.
+- **[снято]** Замер влияния dgVoodoo на ввод (`CaptureMouse`,
+  `WindowedAttributes`, `AppControlledScreenMode`) не нужен: подавление hotkey
+  к dgVoodoo не относится (проверено `DisableAltEnterToToggleScreenMode`,
+  `WindowedAttributes=borderless,fullscreensize` и `borderless` — поведение
+  одинаковое, причина была в базе совместимости).
   Подробности — `docs/OBSERVATIONS_INPUT.md`, опровергнутые гипотезы —
   `docs/CONTRADICTIONS.md`.
 
@@ -142,11 +163,9 @@
 
 ## Открытые вопросы
 
-- **[?]** Механизм подавления `Alt+Tab`/`Win`: события `Tab` исчезают ниже
-  `WH_KEYBOARD_LL`, привязаны к процессу игры; статических следов хука в exe
-  нет, DirectInput не используется, borderless-окно не при чём. Кандидаты —
-  fullscreen-состояние процесса в win32k и код упакованного dgVoodoo-DDraw
-  (`docs/OBSERVATIONS_INPUT.md`).
+- **[снято]** Механизм подавления `Alt+Tab`/`Win` — база совместимости GOG
+  (`IgnoreAltTab` → глобальный `WH_KEYBOARD_LL` из `AcGenral.DLL`), см. раздел
+  «Ввод: Alt+Tab и Win-клавиша».
 - **[?]** Внедрение кода: прокси-DLL поверх dgVoodoo, патч таблицы импорта exe
   или комбинация — решается по результатам фазы 3.
 - **[?]** Поддерживает ли `MMP`/движок 32-битные поверхности с альфой

@@ -63,17 +63,50 @@
 - **Установка (только на копию)**:
   ```
   python3 tools/exe/patch.py --apply no-msgfilter-hook \
-      --target "D:/Games/Etherlords/Etherlords.exe" --out scratch/ell_test/Etherlords.exe
+      --target "<install>/Etherlords.exe" --out scratch/ell_test/Etherlords.exe
   ```
 - **Проверка**: `python3 tools/exe/patch.py --check <file>` (все sites
   `patched`), затем `powershell -File cache/game_alttab.ps1 25 <dir>` —
   ожидается `fg_is_game=False` и `overlay` (`#32768`) после Alt+Tab.
 - **Откат**: `python3 tools/exe/patch.py --restore no-msgfilter-hook --target <file>`.
-- **Состояние**: **в работе — замер не дал результата.** На копии патч
-  применён и игра запущена: Alt+Tab не заработал, foreground остался окном
-  игры, `#32768` не появился. MFC-хуки к потере hotkey не относятся
-  (`docs/CONTRADICTIONS.md`, `docs/OBSERVATIONS_INPUT.md`). Замер нужно
-  повторить при канонической геометрии окна (копия даёт `6720×3780`).
+- **Состояние**: **отменён.** На копии патч применён и игра запущена: Alt+Tab
+  не заработал, foreground остался окном игры. MFC-хуки к потере hotkey не
+  относятся (`docs/CONTRADICTIONS.md`, `docs/OBSERVATIONS_INPUT.md`).
+  Настоящая причина — GOG-шим `IgnoreAltTab` (см. `compat-ignorealttab`).
+  Реестр оставлен как инструмент RE, в канон не входит.
+
+---
+
+## compat-ignorealttab — снятие GOG-шима `IgnoreAltTab`
+
+- **ID**: `compat-ignorealttab`
+- **Тип**: config (база совместимости Windows, вне установки игры)
+- **Что меняет**: снимает регистрацию базы совместимости `GOG.com Etherlords`
+  (`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB`,
+  файл `%WINDIR%\AppPatch\CustomSDB\{c0fe3678-3a45-40bf-94f8-37e8877e5fe0}.sdb`,
+  шим `IgnoreAltTab`). Шим грузит в процесс игры `AcGenral.DLL`, который ставит
+  глобальный `WH_KEYBOARD_LL`-хук и глушит `Alt+Tab`/`Win`/`Ctrl+Esc`/`Alt+Esc`,
+  пока игра жива.
+- **Почему так, а не патч exe**: хук ставит не игра и не dgVoodoo, а системный
+  шим; в exe/`etherlords.dll`/dgVoodoo глобальных хуков нет
+  (`docs/OBSERVATIONS_INPUT.md`).
+- **Файлы**: эталон базы в git — `patches/compat/GOG-Etherlords-IgnoreAltTab.sdb`
+  (572 байта, sha256 `229624dc…5620ba`); в установку игры ничего не пишется.
+- **Состояние в системе**: **снято** (28.11.2026), hotkey работают.
+- **Установка (снять шим)**:
+  ```
+  python3 tools/install/compat_ignorealttab.py --status        # без админа
+  python3 tools/install/compat_ignorealttab.py --uninstall     # нужен админ
+  ```
+- **Проверка**: `--status` печатает `state: absent`; приёмочный замер
+  `powershell -File tools/measure/alttab_ok.ps1 -GameDir "<install>"`
+  — ожидается `alt-tab held: switcher=1`, `after alt-tab: fg=<чужое окно>`,
+  `after alt-tab back: fg=<окно игры>`, `game alive=True responding=True`.
+- **Откат (вернуть как было)**: `python3 tools/install/compat_ignorealttab.py --restore`
+  (ставит базу из `patches/compat/`); после отката горячие клавиши снова
+  перестанут работать, пока игра запущена.
+- **Примечание**: база матчится по имени `Etherlords.exe`, поэтому действует и
+  на копии в `scratch/`. Переустановка GOG-дистрибутива снова её поставит.
 
 ---
 

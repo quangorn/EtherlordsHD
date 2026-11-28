@@ -5,6 +5,14 @@
 измерено запусками. Факты помечены **[замер]**, выводы — **[вывод]**,
 неизвестное — **[?]**.
 
+**Итог (28.11.2026, решено):** hotkey глушит не игра и не dgVoodoo, а
+GOG-овская **база совместимости** `GOG.com Etherlords` с шимом `IgnoreAltTab`:
+`AcGenral.DLL`, загруженный в процесс игры, ставит глобальный
+`WH_KEYBOARD_LL`-хук. Снятие базы возвращает `Alt+Tab`, `Win`, `Ctrl+Esc`,
+`Alt+Esc`; канон borderless при этом не меняется. Инструмент —
+`tools/install/compat_ignorealttab.py`, см. раздел «Причина: база
+совместимости GOG» ниже и `docs/PATCHES.md` (`compat-ignorealttab`).
+
 ## Хуки в `Etherlords.exe`
 
 - **[замер]** Из USER32 игра импортирует `SetWindowsHookExA` (IAT-слот
@@ -46,6 +54,62 @@
   результат `UnhookWindowsHookEx` не используют; фиктивный ненулевой
   `HHOOK` безопасен (вызов вернёт FALSE, поле обнуляется).
 
+## Причина: база совместимости GOG (`IgnoreAltTab`)
+
+- **[замер]** В `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\InstalledSDB`
+  зарегистрирована база `GOG.com Etherlords` (GUID `{c0fe3678-3a45-40bf-94f8-37e8877e5fe0}`,
+  файл `C:/Windows/AppPatch/CustomSDB/{c0fe3678-…}.sdb`, 572 байта, ставится
+  установщиком GOG). Строки внутри SDB: `GOG.com Etherlords`, `Etherlords.exe`,
+  `Etherlords`, `GOG.com`, **`IgnoreAltTab`**. Копия файла в git:
+  `patches/compat/GOG-Etherlords-IgnoreAltTab.sdb` (sha256
+  `229624dc…5620ba`).
+- **[замер]** Шим исполняет `AcGenral.DLL` (App Compatibility General shim):
+  при старте игры он грузится в её процесс и вызывает
+  `SetWindowsHookEx(WH_KEYBOARD_LL = 13, hMod = AcGenral.DLL, dwThreadId = 0)`,
+  то есть ставит **глобальный** низкоуровневый хук клавиатуры. Лог прокси-DDraw
+  (`cache/evidence/alttab_acgenral_hook.log`):
+
+  ```
+  user32!NtUserSetWindowsHookEx IAT slot: old=75CE1890 real=75CE1890
+  SetWindowsHookEx(NtUser) idHook=13 lpfn=721028B0 hMod=720A0000(AcGenral.DLL) tid=0
+    caller=USER32.dll+0x4104f
+    -> hhook=017D080F err=0
+  ```
+
+  Хук ставится не кодом игры и не dgVoodoo, поэтому его и не было видно ни в
+  импортах exe, ни в вызовах `SetWindowsHookExA` (MFC-хуки — отдельная,
+  безобидная машинерия).
+- **[вывод]** Глобальный LL-хук вызывается до обработки hotkey ядром, хук
+  возвращает «съесть» → `Alt+Tab`/`Win`/`Ctrl+Esc`/`Alt+Esc` до оболочки не
+  доходят. Этим объясняются все прежние замеры: `Tab` не доходит даже до
+  `WH_KEYBOARD_LL`-монитора (он в цепочке позже), подавление живо, пока жив
+  процесс, и работает для окна в бэкграунде и свёрнутого.
+- **[замер]** Контроль механизма: приостановка всех потоков игры
+  (`SuspendThread` × 59) → `Alt+Tab` сразу начинает работать, окно
+  переключателя `MultitaskingViewFrame` появляется; после `ResumeThread` —
+  снова нет. Это поведение хука, чей поток не отвечает
+  (`LowLevelHooksTimeout`), а не состояние окна.
+- **[замер]** Ложные следы, снятые по дороге: `SPI_GETSCREENSAVERRUNNING` = 0,
+  `SPI_GETFASTTASKSWITCH` = 1, `SPI_SETSCREENSAVERRUNNING (0x61)` возвращает
+  FALSE, приоритеты игры обычные (`NORMAL_PRIORITY_CLASS`, потоки 8),
+  `ActivationContext`-процессов не появляется, `svchost`-сервисов не
+  добавляется; игра не отбирает foreground обратно (проверено
+  `SetForegroundWindow` на чужое окно — фокус остаётся).
+- **[замер]** `Alt+Space` и `Alt+F4` работают и при активном шиме (их
+  обрабатывает оконная процедура игры), `Alt+Tab`, `Win`, `Ctrl+Esc`,
+  `Alt+Esc` — нет. Это совпадает с описанием шима `IgnoreAltTab`.
+- **[замер]** Шим применяется **по имени файла**, а не по пути: копия игры в
+  `scratch/ell_test` (другой exe-путь) тоже была подавлена, пока база стояла.
+  Поэтому прежние замеры на копии были корректны в части hotkey (но не в
+  части DPI-геометрии).
+- **[замер]** После снятия базы на **канонической** установке
+  (`game.install_dir`): `Alt+Tab` уводит фокус из игры, `Alt+Tab` обратно
+  возвращает, игра отвечает (`WM_NULL` timeout 1 s), `Win` открывает меню
+  «Пуск», `Ctrl+Esc`/`Alt+Esc` работают, режим монитора не меняется, окно
+  остаётся borderless `3840×2160`. Замер — `tools/measure/alttab_ok.ps1`.
+- **[вывод]** Никакой патч exe, hook-DLL или настройка dgVoodoo для этого не
+  нужны: достаточно снять базу совместимости.
+
 ## Что измерялось про Alt+Tab и Win
 
 - **[замер]** В каноне, игра в foreground: `Alt+Tab`, `Win`, `Alt+Space`
@@ -81,8 +145,11 @@
 
   То есть события `Tab` перестают поступать в системную цепочку ввода, пока
   процесс игры жив (и в foreground, и свёрнутый), и возвращаются после его
-  выхода. События `Alt` при этом проходят. Значит подавление происходит ниже
-  `WH_KEYBOARD_LL`, в стеке ввода Windows, и привязано к процессу игры.
+  выхода. События `Alt` при этом проходят. **[?]** Почему глобальный монитор,
+  поставленный **позже** игры (и потому вызываемый по LIFO первым), тоже не
+  видит `Tab` — не объяснено; вероятно, порядок вызовов LL-хуков разных
+  разрядностей (keymon x64, игра x86) не следует LIFO. Сам факт подавления
+  объясняется хуком шима (раздел «Причина: база совместимости GOG»).
 - **[замер]** `SystemParametersInfoA` в exe вызывается один раз (`0x6e9e40`) с
   uAction `0x30` = `SPI_GETWORKAREA` (winuser.h) — read-only, к hotkey
   отношения не имеет. `SPI_SETSCREENSAVERRUNNING` = `0x61` в exe не встречается.
@@ -122,23 +189,18 @@
 
 ## Открытые вопросы
 
-- **[?]** Механизм подавления: события `Tab` исчезают ниже `WH_KEYBOARD_LL`,
-  привязаны к процессу игры, процесс живёт — подавление живёт. Кандидаты:
-  состояние fullscreen процесса в win32k (legacy DirectDraw/DXGI «fullscreen
-  state»), код упакованного dgVoodoo-DDraw, или что-то ещё. Статических
-  признаков клавиатурного хука в exe нет, DirectInput не используется.
-- **[?]** Есть ли у процесса игры флаг fullscreen-state: его нельзя прочитать
-  извне штатным API (`GetFullscreenUserPreference` в user32 этой машины
-  отсутствует). Косвенная проверка — запуск той же игры с другим конфигом
-  dgVoodoo и сравнение лога keymon.
+- **[решено]** Механизм подавления — база совместимости GOG с шимом
+  `IgnoreAltTab` (глобальный `WH_KEYBOARD_LL` из `AcGenral.DLL`), см. раздел
+  «Причина: база совместимости GOG».
+- **[?]** Порядок вызовов глобальных `WH_KEYBOARD_LL`-хуков разных разрядностей:
+  x64-монитор, поставленный после x86-игры, `Tab` не видит. На решение не
+  влияет, но мешает трактовать логи keymon как «полный поток ввода».
 - **[?]** Доходят ли события `Tab`/`Alt` до очереди сообщений окна игры
-  (`WM_KEYDOWN`) — отдельный замер, ещё не делался.
-- **[?]** Влияние `CaptureMouse=true` (dgVoodoo) на клавиатурный поток:
-  перебор `CaptureMouse=false`, `WindowedAttributes` без `fullscreensize`,
-  `AppControlledScreenMode=true`, с ключом-замером keymon.
-- **[?]** Повторить патч-замер при канонической геометрии окна (3840×2160):
-  копия в `scratch/ell_test` без DPI-флагов установки даёт окно `6720×3780`,
-  и запуск на копии не сравним с каноном напрямую.
+  (`WM_KEYDOWN`) — отдельный замер, ещё не делался; после снятия базы вопрос
+  стал неактуальным для задачи.
+- **[?]** Установка GOG заново (или её обновление) вернёт базу совместимости:
+  проверка состояния — `python3 tools/install/compat_ignorealttab.py --status`,
+  это стоит включать в `check_state.py`/регресс позже.
 
 ## Инструменты и скрипты этого раздела
 
@@ -150,5 +212,25 @@
   `--apply --target --out`, `--restore`. Реестр: `patches/exe/*.toml`.
 - `patches/exe/no-msgfilter-hook.toml` — снимает оба вызова
   `SetWindowsHookExA` (см. `docs/PATCHES.md`).
+- `tools/install/compat_ignorealttab.py` — состояние/снятие/возврат
+  GOG-базы `IgnoreAltTab` (`--status` без админа, `--uninstall`/`--restore`
+  с админом).
+- `patches/compat/GOG-Etherlords-IgnoreAltTab.sdb` — эталонный файл базы
+  (для `--restore`).
+- `cache/evidence/alttab_acgenral_hook.log` — лог хука `WH_KEYBOARD_LL`
+  из `AcGenral.DLL`.
 - `cache/game_alttab.ps1`, `cache/game_alttab2.ps1`, `cache/keydelivery.ps1`,
-  `scratch/fux.c`, `scratch/keymon.c` — замеры.
+  `scratch/fux.c`, `scratch/keymon.c` — замеры подавления hotkey.
+- `scratch/hookspy/` — RE-обвязка этого раздела: `hookspy.dll` (инлайн-патч
+  `user32!SetWindowsHookExA/W` с логом), `launch.exe` (запуск с инъекцией),
+  `dllprobe.exe` (загрузка DLL в свой процесс), скрипты
+  `hotkeys.ps1`, `phases.ps1`, `poll.ps1`, `ssr.ps1`, `suspend.ps1`.
+- `tools/measure/alttab_ok.ps1` — приёмочный замер hotkey: запускает игру,
+  жмёт `Alt+Tab` (ищет окно переключателя), проверяет уход и возврат
+  foreground, `Win` («Пуск»), отвечает ли окно (`SendMessageTimeout`).
+- `scratch/proxy/` — прототип прокси-`DDraw.dll`, который через IAT-патч
+  `user32!NtUserSetWindowsHookEx` логирует и (по env `HOOKPROXY_BLOCK=1`)
+  блокирует установку `WH_KEYBOARD_LL`. Собран как `DDraw.dll` + `dgv/DDraw.dll`
+  (реальный dgVoodoo). Не для установки: инлайн-патчи кода user32 ломают
+  dgVoodoo, а IAT-вариант заблокировал бы и легитимные хуки; оставлен как
+  инструмент разведки.

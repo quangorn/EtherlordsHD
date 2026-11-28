@@ -50,6 +50,18 @@ python3 tools/install/dgvoodoo.py --install --res 3840x2160 --fullscreen 0
 `--res` — разрешение рабочего стола: в оконном режиме только оно даёт
 полноэкранную картинку 1:1 (см. `docs/OBSERVATIONS_ENGINE.md`).
 
+5. Вернуть горячие клавиши (`Alt+Tab`, `Win`): установщик GOG регистрирует
+   базу совместимости с шимом `IgnoreAltTab`, которая глушит их, пока игра
+   жива:
+
+```
+python3 tools/install/compat_ignorealttab.py --status      # без админа
+python3 tools/install/compat_ignorealttab.py --uninstall   # нужен админ
+```
+
+Приёмка — `tools/measure/alttab_ok.ps1` (см. `docs/PATCHES.md`,
+`compat-ignorealttab`).
+
 ## План по фазам
 
 | Фаза | Содержание | Гейт |
@@ -72,8 +84,8 @@ tools/res/              контейнеры .res, текстуры MMP, тай�
 tools/exe/              PE-утилиты, реестр патчей exe, apply/restore
 tools/hook/             исходники HD-DLL (C++): перехват DDraw/GDI, скейлер
 tools/fonts/            GDI-метрики и масштабирование шрифтов
-tools/measure/          скриншоты и замеры геометрии UI
-tools/install/          установщик, деинсталлер, skip-intro
+tools/measure/          скриншоты, замеры геометрии UI, приёмка hotkey
+tools/install/          установщик, деинсталлер, skip-intro, снятие GOG-шима
 patches/                авторские исходники патчей (C++, diff), без игровых файлов
 docs/                   INDEX, STATE, PATCHES, PIPELINE, TOOLS, OBSERVATIONS_*, PITFALLS
 ```
